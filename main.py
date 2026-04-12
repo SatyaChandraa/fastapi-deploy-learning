@@ -4,4 +4,4 @@ app = FastAPI()
 
 @app.get("/")
 def read_root():
-    return {"message": "CI/CD setup done successfully v1 🚀"}
+    return {"message": "CI/CD setup done successfully  pip🚀"}
