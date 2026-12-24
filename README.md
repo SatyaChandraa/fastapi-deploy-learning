@@ -7,7 +7,7 @@ Minimal FastAPI service containerized with Docker and deployed to AWS ECR + EC2 
 ```mermaid
 flowchart LR
     A[PR or Push to main] --> B[CI: Ruff + Pytest + Docker Build]
-    B -->|Push to main only| C[Build & Push to AWS ECR<br/>tag: git SHA + latest]
+    B -->|Manual trigger on main| C[Build & Push to AWS ECR<br/>tag: git SHA + latest]
     C --> D[Deploy Container to EC2]
     D --> E[Verify /health]
 ```
@@ -58,7 +58,7 @@ Required repository secrets:
 | `EC2_USER` | SSH user on the EC2 instance |
 | `EC2_SSH_KEY` | Private SSH key for deployment |
 
-The ECR registry URL is resolved dynamically via `aws-actions/amazon-ecr-login`, so no AWS account ID is hardcoded in the workflow.
+The `deploy` job runs **only when triggered manually** (`workflow_dispatch` on `main`), so merges and pushes run CI checks only and never incur AWS charges. The ECR registry URL is resolved dynamically via `aws-actions/amazon-ecr-login`, so no AWS account ID is hardcoded in the workflow.
 
 ## Rollback
 
